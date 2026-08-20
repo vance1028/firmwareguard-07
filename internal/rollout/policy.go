@@ -37,10 +37,7 @@ func ArtifactSupports(artifact Artifact, device Device) error {
 }
 
 func ApprovalIdentity(artifact Artifact) string {
-	if artifact.Version == "" {
-		return artifact.Digest
-	}
-	return artifact.Version
+	return artifact.Digest
 }
 
 func CanDispatch(campaign Campaign) error {
