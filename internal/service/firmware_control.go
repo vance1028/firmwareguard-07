@@ -58,7 +58,7 @@ func (c *FirmwareControl) ApproveCampaign(campaign rollout.Campaign, artifact ro
 	if campaign.TenantID != artifact.TenantID || campaign.ArtifactID != artifact.ID || !artifact.Signed {
 		return fmt.Errorf("campaign artifact approval is invalid: %w", rollout.ErrConflict)
 	}
-	campaign.ApprovedDigest = artifact.Digest
+	campaign.ApprovedDigest = rollout.ApprovalIdentity(artifact)
 	return c.store.PutCampaign(campaign)
 }
 

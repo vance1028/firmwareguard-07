@@ -36,6 +36,13 @@ func ArtifactSupports(artifact Artifact, device Device) error {
 	return nil
 }
 
+func ApprovalIdentity(artifact Artifact) string {
+	if artifact.Version == "" {
+		return artifact.Digest
+	}
+	return artifact.Version
+}
+
 func CanDispatch(campaign Campaign) error {
 	if campaign.State != "running" {
 		return fmt.Errorf("campaign %s cannot dispatch from %s: %w", campaign.ID, campaign.State, ErrConflict)
